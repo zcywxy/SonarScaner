@@ -1,0 +1,31 @@
+﻿<Application x:Class="WpfBase.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:WpfBase"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Material Design 基础主题 -->
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Light.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Defaults.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- 自定义主色调为 #126ED3 -->
+            <SolidColorBrush x:Key="PrimaryHueLightBrush" Color="#E3F2FD" />
+            <SolidColorBrush x:Key="PrimaryHueLightForegroundBrush" Color="#0D47A1" />
+            <SolidColorBrush x:Key="PrimaryHueMidBrush" Color="#126ED3" />
+            <SolidColorBrush x:Key="PrimaryHueMidForegroundBrush" Color="White" />
+            <SolidColorBrush x:Key="PrimaryHueDarkBrush" Color="#0D47A1" />
+            <SolidColorBrush x:Key="PrimaryHueDarkForegroundBrush" Color="White" />
+
+            <!-- 自定义强调色为 #126ED3 的变体 -->
+            <SolidColorBrush x:Key="SecondaryAccentBrush" Color="#126ED3" />
+            <SolidColorBrush x:Key="SecondaryAccentForegroundBrush" Color="White" />
+            <SolidColorBrush x:Key="PrimaryAccentBrush" Color="#126ED3" />
+            <SolidColorBrush x:Key="PrimaryAccentForegroundBrush" Color="White" />
+            <SolidColorBrush x:Key="MaterialDesignAccentBrush" Color="#126ED3" />
+            <SolidColorBrush x:Key="MaterialDesignAccentForegroundBrush" Color="White" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

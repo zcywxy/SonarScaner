@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{86FE6AF4-E736-4B9A-9E51-90E0341DDE35}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>WpfBase</RootNamespace>
+    <AssemblyName>SonarScaner</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>icon_ico_96x96.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MaterialDesignColors, Version=2.0.4.3, Culture=neutral, PublicKeyToken=df2a72020bd7962a, processorArchitecture=MSIL">
+      <HintPath>packages\MaterialDesignColors.2.0.4\lib\net452\MaterialDesignColors.dll</HintPath>
+    </Reference>
+    <Reference Include="MaterialDesignThemes.Wpf, Version=4.3.0.3, Culture=neutral, PublicKeyToken=df2a72020bd7962a, processorArchitecture=MSIL">
+      <HintPath>packages\MaterialDesignThemes.4.3.0\lib\net452\MaterialDesignThemes.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="VisualStudioInfo.cs" />
+    <Compile Include="VsPathTool.cs" />
+    <Compile Include="VSWhereInstance.cs" />
+    <Compile Include="ConfigManager.cs" />
+    <Compile Include="SonarScanner.cs" />
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="config.json" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="sonar\SonarScanner.MSBuild.exe.config" />
+    <None Include="sonar\SonarScanner.MSBuild.TFSProcessor.exe.config" />
+    <None Include="sonar\Targets\SonarQube.Integration.ImportBefore.targets" />
+    <None Include="sonar\Targets\SonarQube.Integration.targets" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="icon_ico_96x96.ico" />
+    <Content Include="icon.svg" />
+    <Content Include="sonar\cs\Microsoft.CodeCoverage.IO.resources.dll" />
+    <Content Include="sonar\de\Microsoft.CodeCoverage.IO.resources.dll" />
+    <Content Include="sonar\es\Microsoft.CodeCoverage.IO.resources.dll" />
+    <Content Include="sonar\fr\Microsoft.CodeCoverage.IO.resources.dll" />
+    <Content Include="sonar\Google.Protobuf.dll" />
+    <Content Include="sonar\ICSharpCode.SharpZipLib.dll" />
+    <Content Include="sonar\it\Microsoft.CodeCoverage.IO.resources.dll" />
+    <Content Include="sonar\ja\Microsoft.CodeCoverage.IO.resources.dll" />
+    <Content Include="sonar\ko\Microsoft.CodeCoverage.IO.resources.dll" />
+    <Resource Include="sonar\licenses\LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\Google.Protobuf-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\Microsoft.CodeCoverage.IO-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\Microsoft.Win32.Primitives-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\netstandard-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\Newtonsoft.Json-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\SharpZipLib-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.AppContext-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Buffers-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Collections-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Collections.Concurrent-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Collections.NonGeneric-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Collections.Specialized-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.ComponentModel-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.ComponentModel.EventBasedAsync-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.ComponentModel.Primitives-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.ComponentModel.TypeConverter-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Console-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Data.Common-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Diagnostics.Contracts-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Diagnostics.Debug-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Diagnostics.FileVersionInfo-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Diagnostics.Process-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Diagnostics.StackTrace-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Diagnostics.TextWriterTraceListener-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Diagnostics.Tools-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Diagnostics.TraceSource-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Diagnostics.Tracing-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Drawing.Primitives-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Dynamic.Runtime-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Globalization-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Globalization.Calendars-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Globalization.Extensions-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.IO-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.IO.Compression-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.IO.Compression.ZipFile-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.IO.FileSystem-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.IO.FileSystem.DriveInfo-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.IO.FileSystem.Primitives-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.IO.FileSystem.Watcher-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.IO.IsolatedStorage-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.IO.MemoryMappedFiles-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.IO.Pipes-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.IO.UnmanagedMemoryStream-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Linq-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Linq.Expressions-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Linq.Parallel-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Linq.Queryable-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Memory-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Net.Http-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Net.NameResolution-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Net.NetworkInformation-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Net.Ping-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Net.Primitives-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Net.Requests-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Net.Security-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Net.Sockets-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Net.WebHeaderCollection-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Net.WebSockets-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Net.WebSockets.Client-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Numerics.Vectors-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.ObjectModel-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Reflection-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Reflection.Extensions-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Reflection.Primitives-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Resources.Reader-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Resources.ResourceManager-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Resources.Writer-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Runtime-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Runtime.CompilerServices.Unsafe-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Runtime.CompilerServices.VisualC-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Runtime.Extensions-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Runtime.Handles-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Runtime.InteropServices-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Runtime.InteropServices.RuntimeInformation-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Runtime.Numerics-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Runtime.Serialization.Formatters-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Runtime.Serialization.Json-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Runtime.Serialization.Primitives-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Runtime.Serialization.Xml-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Security.Claims-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Security.Cryptography.Algorithms-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Security.Cryptography.Csp-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Security.Cryptography.Encoding-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Security.Cryptography.Primitives-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Security.Cryptography.X509Certificates-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Security.Principal-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Security.SecureString-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Text.Encoding-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Text.Encoding.Extensions-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Text.RegularExpressions-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Threading-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Threading.Overlapped-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Threading.Tasks-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Threading.Tasks.Extensions-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Threading.Tasks.Parallel-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Threading.Thread-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Threading.ThreadPool-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Threading.Timer-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.ValueTuple-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Xml.ReaderWriter-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Xml.XDocument-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Xml.XmlDocument-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Xml.XmlSerializer-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Xml.XPath-LICENSE.txt" />
+    <Resource Include="sonar\licenses\THIRD_PARTY_LICENSES\System.Xml.XPath.XDocument-LICENSE.txt" />
+    <Content Include="sonar\Microsoft.CodeCoverage.IO.dll" />
+    <Content Include="sonar\Microsoft.Win32.Primitives.dll" />
+    <Content Include="sonar\netstandard.dll" />
+    <Content Include="sonar\Newtonsoft.Json.dll" />
+    <Content Include="sonar\pl\Microsoft.CodeCoverage.IO.resources.dll" />
+    <Content Include="sonar\pt-BR\Microsoft.CodeCoverage.IO.resources.dll" />
+    <Content Include="sonar\ru\Microsoft.CodeCoverage.IO.resources.dll" />
+    <Resource Include="sonar\SonarQube.Analysis.xml" />
+    <Content Include="sonar\SonarScanner.MSBuild.Common.dll" />
+    <Content Include="sonar\SonarScanner.MSBuild.exe" />
+    <Content Include="sonar\SonarScanner.MSBuild.PostProcessor.dll" />
+    <Content Include="sonar\SonarScanner.MSBuild.PreProcessor.dll" />
+    <Content Include="sonar\SonarScanner.MSBuild.Shim.dll" />
+    <Content Include="sonar\SonarScanner.MSBuild.Tasks.dll" />
+    <Content Include="sonar\SonarScanner.MSBuild.TFS.dll" />
+    <Content Include="sonar\SonarScanner.MSBuild.TFSProcessor.exe" />
+    <Content Include="sonar\System.AppContext.dll" />
+    <Content Include="sonar\System.Buffers.dll" />
+    <Content Include="sonar\System.Collections.Concurrent.dll" />
+    <Content Include="sonar\System.Collections.dll" />
+    <Content Include="sonar\System.Collections.NonGeneric.dll" />
+    <Content Include="sonar\System.Collections.Specialized.dll" />
+    <Content Include="sonar\System.ComponentModel.dll" />
+    <Content Include="sonar\System.ComponentModel.EventBasedAsync.dll" />
+    <Content Include="sonar\System.ComponentModel.Primitives.dll" />
+    <Content Include="sonar\System.ComponentModel.TypeConverter.dll" />
+    <Content Include="sonar\System.Console.dll" />
+    <Content Include="sonar\System.Data.Common.dll" />
+    <Content Include="sonar\System.Diagnostics.Contracts.dll" />
+    <Content Include="sonar\System.Diagnostics.Debug.dll" />
+    <Content Include="sonar\System.Diagnostics.FileVersionInfo.dll" />
+    <Content Include="sonar\System.Diagnostics.Process.dll" />
+    <Content Include="sonar\System.Diagnostics.StackTrace.dll" />
+    <Content Include="sonar\System.Diagnostics.TextWriterTraceListener.dll" />
+    <Content Include="sonar\System.Diagnostics.Tools.dll" />
+    <Content Include="sonar\System.Diagnostics.TraceSource.dll" />
+    <Content Include="sonar\System.Diagnostics.Tracing.dll" />
+    <Content Include="sonar\System.Drawing.Primitives.dll" />
+    <Content Include="sonar\System.Dynamic.Runtime.dll" />
+    <Content Include="sonar\System.Globalization.Calendars.dll" />
+    <Content Include="sonar\System.Globalization.dll" />
+    <Content Include="sonar\System.Globalization.Extensions.dll" />
+    <Content Include="sonar\System.IO.Compression.dll" />
+    <Content Include="sonar\System.IO.Compression.ZipFile.dll" />
+    <Content Include="sonar\System.IO.dll" />
+    <Content Include="sonar\System.IO.FileSystem.dll" />
+    <Content Include="sonar\System.IO.FileSystem.DriveInfo.dll" />
+    <Content Include="sonar\System.IO.FileSystem.Primitives.dll" />
+    <Content Include="sonar\System.IO.FileSystem.Watcher.dll" />
+    <Content Include="sonar\System.IO.IsolatedStorage.dll" />
+    <Content Include="sonar\System.IO.MemoryMappedFiles.dll" />
+    <Content Include="sonar\System.IO.Pipes.dll" />
+    <Content Include="sonar\System.IO.UnmanagedMemoryStream.dll" />
+    <Content Include="sonar\System.Linq.dll" />
+    <Content Include="sonar\System.Linq.Expressions.dll" />
+    <Content Include="sonar\System.Linq.Parallel.dll" />
+    <Content Include="sonar\System.Linq.Queryable.dll" />
+    <Content Include="sonar\System.Memory.dll" />
+    <Content Include="sonar\System.Net.Http.dll" />
+    <Content Include="sonar\System.Net.NameResolution.dll" />
+    <Content Include="sonar\System.Net.NetworkInformation.dll" />
+    <Content Include="sonar\System.Net.Ping.dll" />
+    <Content Include="sonar\System.Net.Primitives.dll" />
+    <Content Include="sonar\System.Net.Requests.dll" />
+    <Content Include="sonar\System.Net.Security.dll" />
+    <Content Include="sonar\System.Net.Sockets.dll" />
+    <Content Include="sonar\System.Net.WebHeaderCollection.dll" />
+    <Content Include="sonar\System.Net.WebSockets.Client.dll" />
+    <Content Include="sonar\System.Net.WebSockets.dll" />
+    <Content Include="sonar\System.Numerics.Vectors.dll" />
+    <Content Include="sonar\System.ObjectModel.dll" />
+    <Content Include="sonar\System.Reflection.dll" />
+    <Content Include="sonar\System.Reflection.Extensions.dll" />
+    <Content Include="sonar\System.Reflection.Primitives.dll" />
+    <Content Include="sonar\System.Resources.Reader.dll" />
+    <Content Include="sonar\System.Resources.ResourceManager.dll" />
+    <Content Include="sonar\System.Resources.Writer.dll" />
+    <Content Include="sonar\System.Runtime.CompilerServices.Unsafe.dll" />
+    <Content Include="sonar\System.Runtime.CompilerServices.VisualC.dll" />
+    <Content Include="sonar\System.Runtime.dll" />
+    <Content Include="sonar\System.Runtime.Extensions.dll" />
+    <Content Include="sonar\System.Runtime.Handles.dll" />
+    <Content Include="sonar\System.Runtime.InteropServices.dll" />
+    <Content Include="sonar\System.Runtime.InteropServices.RuntimeInformation.dll" />
+    <Content Include="sonar\System.Runtime.Numerics.dll" />
+    <Content Include="sonar\System.Runtime.Serialization.Formatters.dll" />
+    <Content Include="sonar\System.Runtime.Serialization.Json.dll" />
+    <Content Include="sonar\System.Runtime.Serialization.Primitives.dll" />
+    <Content Include="sonar\System.Runtime.Serialization.Xml.dll" />
+    <Content Include="sonar\System.Security.Claims.dll" />
+    <Content Include="sonar\System.Security.Cryptography.Algorithms.dll" />
+    <Content Include="sonar\System.Security.Cryptography.Csp.dll" />
+    <Content Include="sonar\System.Security.Cryptography.Encoding.dll" />
+    <Content Include="sonar\System.Security.Cryptography.Primitives.dll" />
+    <Content Include="sonar\System.Security.Cryptography.X509Certificates.dll" />
+    <Content Include="sonar\System.Security.Principal.dll" />
+    <Content Include="sonar\System.Security.SecureString.dll" />
+    <Content Include="sonar\System.Text.Encoding.dll" />
+    <Content Include="sonar\System.Text.Encoding.Extensions.dll" />
+    <Content Include="sonar\System.Text.RegularExpressions.dll" />
+    <Content Include="sonar\System.Threading.dll" />
+    <Content Include="sonar\System.Threading.Overlapped.dll" />
+    <Content Include="sonar\System.Threading.Tasks.dll" />
+    <Content Include="sonar\System.Threading.Tasks.Extensions.dll" />
+    <Content Include="sonar\System.Threading.Tasks.Parallel.dll" />
+    <Content Include="sonar\System.Threading.Thread.dll" />
+    <Content Include="sonar\System.Threading.ThreadPool.dll" />
+    <Content Include="sonar\System.Threading.Timer.dll" />
+    <Content Include="sonar\System.ValueTuple.dll" />
+    <Content Include="sonar\System.Xml.ReaderWriter.dll" />
+    <Content Include="sonar\System.Xml.XDocument.dll" />
+    <Content Include="sonar\System.Xml.XmlDocument.dll" />
+    <Content Include="sonar\System.Xml.XmlSerializer.dll" />
+    <Content Include="sonar\System.Xml.XPath.dll" />
+    <Content Include="sonar\System.Xml.XPath.XDocument.dll" />
+    <Content Include="sonar\tr\Microsoft.CodeCoverage.IO.resources.dll" />
+    <Content Include="sonar\zh-Hans\Microsoft.CodeCoverage.IO.resources.dll" />
+    <Content Include="sonar\zh-Hant\Microsoft.CodeCoverage.IO.resources.dll" />
+    <Content Include="vswhere.exe">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="packages\MaterialDesignThemes.4.3.0\build\MaterialDesignThemes.targets" Condition="Exists('packages\MaterialDesignThemes.4.3.0\build\MaterialDesignThemes.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>这台计算机上缺少此项目引用的 NuGet 程序包。使用"NuGet 程序包还原"可下载这些程序包。有关更多信息，请参见 http://go.microsoft.com/fwlink/?LinkID=322105。缺少的文件是 {0}。</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\MaterialDesignThemes.4.3.0\build\MaterialDesignThemes.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\MaterialDesignThemes.4.3.0\build\MaterialDesignThemes.targets'))" />
+  </Target>
+  <!-- 自定义目标：在编译后拷贝sonar目录到输出目录 -->
+  <Target Name="CopySonarDirectory" AfterTargets="PostBuildEvent">
+    <!-- 源目录和目标目录 -->
+    <PropertyGroup>
+      <SonarSourceDir>$(MSBuildProjectDirectory)\sonar</SonarSourceDir>
+      <SonarTargetDir>$(TargetDir)sonar</SonarTargetDir>
+      <SonarTimestampFile>$(TargetDir)sonar.timestamp</SonarTimestampFile>
+    </PropertyGroup>
+    <!-- 检查源目录是否存在 -->
+    <ItemGroup>
+      <SonarSourceFiles Include="$(SonarSourceDir)\**\*" />
+    </ItemGroup>
+    <!-- 简化检查：直接检查源目录和目标目录的存在性以及时间戳文件 -->
+    <PropertyGroup>
+      <NeedCopy>false</NeedCopy>
+    </PropertyGroup>
+    <!-- 如果目标目录不存在，则需要拷贝 -->
+    <PropertyGroup Condition="!Exists('$(SonarTargetDir)')">
+      <NeedCopy>true</NeedCopy>
+    </PropertyGroup>
+    <!-- 如果时间戳文件不存在，则需要拷贝 -->
+    <PropertyGroup Condition="!Exists('$(SonarTimestampFile)')">
+      <NeedCopy>true</NeedCopy>
+    </PropertyGroup>
+    <!-- 如果源目录中有文件比时间戳文件新，则需要拷贝 -->
+    <ItemGroup Condition="'@(SonarSourceFiles)' != '' and Exists('$(SonarTimestampFile)')">
+      <NewerSonarFiles Include="@(SonarSourceFiles)" Condition="$([System.String]::Compare('%(ModifiedTime)', '$([System.IO.File]::GetLastWriteTime($(SonarTimestampFile)).ToString())')) &gt; 0" />
+    </ItemGroup>
+    <PropertyGroup Condition="'@(NewerSonarFiles)' != ''">
+      <NeedCopy>true</NeedCopy>
+    </PropertyGroup>
+    <!-- 执行拷贝操作 -->
+    <Message Text="需要拷贝: $(NeedCopy)" Importance="low" />
+    <!-- 如果需要拷贝，则执行拷贝操作 -->
+    <Copy SourceFiles="@(SonarSourceFiles)" DestinationFolder="$(SonarTargetDir)\%(RecursiveDir)" Condition="'$(NeedCopy)' == 'true' AND Exists('$(SonarSourceDir)')" />
+    <!-- 更新时间戳文件 -->
+    <WriteLinesToFile File="$(SonarTimestampFile)" Lines="Sonar directory copied at $([System.DateTime]::Now)" Overwrite="true" Condition="'$(NeedCopy)' == 'true' AND Exists('$(SonarSourceDir)')" />
+    <Message Text="Sonar directory copied to $(SonarTargetDir)" Importance="high" Condition="'$(NeedCopy)' == 'true'" />
+    <Message Text="Sonar directory is up to date, no copy needed" Importance="normal" Condition="'$(NeedCopy)' != 'true'" />
+    <!-- 显示拷贝结果 -->
+    <Message Text="已更新sonar目录到输出目录: $(SonarTargetDir)" Importance="normal" Condition="'$(NeedCopy)' == 'true' AND Exists('$(SonarSourceDir)')" />
+    <Message Text="sonar目录已是最新，无需拷贝" Importance="low" Condition="'$(NeedCopy)' == 'false'" />
+    <Message Text="警告: sonar源目录不存在: $(SonarSourceDir)" Importance="high" Condition="!Exists('$(SonarSourceDir)')" />
+  </Target>
+</Project>
